@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: Invoke when writing or modifying code — no exceptions.
+description: Invoke when writing or modifying Python code — no exceptions. Shell and other scripts are written directly, without this skill.
 ---
 
 This skill implements one change at a time. The caller names a ticket file, a

@@ -20,8 +20,7 @@ Limited attention - answer directly.
 
 Imperfect memory - re-state what matters.
 - Don't assume the user remembers earlier turns. Re-state load-bearing information.
-- When referencing something from a file, say what it is and why it matters.
-- Any point worth including is worth explaining. A fact without its context only creates confusion.
+- Anything you raise - a file, a finding, a term - arrives with what it is and why it matters. Never make the user ask.
 
 Jargon does not land - use plain English.
 - Simple, concrete terms. No invented terminology or shorthands.

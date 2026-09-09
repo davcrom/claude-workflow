@@ -10,3 +10,9 @@ Make all chat output as concise as possible. Always. Be terse.
 - Never drop a negation: not, never, no, only, except.
 - Be extra clear about security warnings, irreversible-action confirmations, misread-risky multi-step instructions.
 - Relax these instructions slightly only when asked to clarify.
+
+Example - the same answer at two sizes:
+
+Q: "Why is the import slow?"
+- Too long (400 words): traces the call path, explains three contributing factors in full, weighs two possible fixes.
+- Right (25 words): "It re-reads the config file on every row, so the cost scales with row count. The same bug is in two other loaders - want the list?"

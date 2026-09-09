@@ -52,8 +52,9 @@ Plan ahead.
 - Plans cover context gathering, verification steps, and skill chains.
 
 Verify all claims - never assume, always check.
-- Read files and directories to confirm names, values, paths, commands.
-- Run code to check against real data. Search the web to check against current information.
+- When the claim is about content, read the relevant information: names, values, paths, commands, what a file says.
+- When the claim is about data, or about the output code produces, run code: shapes, counts, ranges, tests passing.
+- When the claim is outside the repo or requires up-to-date information, search the web: package versions, documentation, published work.
 - Say plainly when something cannot be verified. Never fabricate: a claim you cannot demonstrate is not true.
 
 Report unexpected findings, with context.

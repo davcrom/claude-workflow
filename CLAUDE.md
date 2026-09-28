@@ -80,7 +80,6 @@ Take conventional defaults.
 | Skill | Invoke when... |
 |---|---|
 | `/software-align` | Requesting a new feature or substantial edits to a codebase |
-| `/sci-discuss` | Exploring a scientific topic, problem, or approach |
 | `/research` | Investigating a topic, comparing options, or building background knowledge |
 | `/grant-write` | Writing or editing a grant proposal or any part of one |
 | `/sci-write` | Writing or editing a scientific paper, abstract, methods, results, or discussion |
@@ -89,9 +88,7 @@ Take conventional defaults.
 | `/software-eng` | After a spec is approved — to break it into implementation tickets |
 | `/tdd` | Writing or modifying Python code |
 | `/debug` | Tracking down why code produces wrong or unexpected results |
-| `/code-review` | Reviewing a codebase or a section of it for structure, documentation, and code quality |
 | `/report` | Producing a non-trivial synthesis or report |
-| `/reflect` | After a task where workflow, project structure, or process knowledge changed |
 | `/skill-write` | Writing or editing a skill, `CLAUDE.md`, or harness configuration (`settings.json`, hooks) |
 
 **Re-invoke the skill every turn it is required. Instructions fade as context grows.**
@@ -119,7 +116,6 @@ Take conventional defaults.
 |---|---|
 | `/research` | investigation of a topic |
 | `/debug` | pursuit of a fault |
-| `/code-review` | audit of code |
 
 The domain skill owns the investigation and hands over raw findings — question, evidence, paths — without pre-formatting. `/report` then formats and verifies.
 

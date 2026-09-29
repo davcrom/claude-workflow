@@ -23,5 +23,4 @@ description: Invoke when investigating a topic, comparing options, reviewing lit
 - Identify what the document adds: methods, predictions, testable dissociations.
 
 **Reporting findings:**
-- Hand findings to `/report` for the terminal synthesis.
-- Synthesis, open questions, and sources are sections of the `/report` body.
+- Report the synthesis, open questions, and sources, leading with the direct answer.

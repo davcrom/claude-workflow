@@ -115,7 +115,6 @@ Take conventional defaults.
 | Skill | Runs |
 |---|---|
 | `/research` | investigation of a topic |
-| `/debug` | pursuit of a fault |
 
 The domain skill owns the investigation and hands over raw findings — question, evidence, paths — without pre-formatting. `/report` then formats and verifies.
 

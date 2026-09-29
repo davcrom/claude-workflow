@@ -31,9 +31,5 @@ details.
 
 **Fix it and confirm.** Where sensible, add a test that would catch this bug
 again; if there is no sensible place, say so. Re-run the original check to
-confirm the bug is gone, remove your debugging additions, and state the cause
-in the commit message.
-
-**Reporting findings:**
-- When the root cause or fix synthesizes findings across multiple files, checks, or components, hand findings to `/report` for the terminal synthesis.
-- Short single-cause fixes do not need `/report`; the commit message suffices.
+confirm the bug is gone and remove your debugging additions. Report the cause
+and the fix to the user, and state the cause in the commit message.

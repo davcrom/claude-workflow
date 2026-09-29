@@ -17,7 +17,7 @@ Write for a skeptical reviewer with limited time. Active voice. Specific over va
 - Gap: what is missing in current knowledge
 - Hypothesis: central, testable claim
 - Aims: 2–4 concrete, feasible aims that do not all fail if one fails
-- Be affirmative and specific; support claims with solid references
+- Support claims with solid references
 - If the opening oversells relative to budget/duration, reviewers will penalise it
 
 **State of the art / Introduction**

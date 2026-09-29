@@ -88,7 +88,6 @@ Take conventional defaults.
 | `/software-eng` | After a spec is approved — to break it into implementation tickets |
 | `/tdd` | Writing or modifying Python code |
 | `/debug` | Tracking down why code produces wrong or unexpected results |
-| `/report` | Producing a non-trivial synthesis or report |
 | `/skill-write` | Writing or editing a skill, `CLAUDE.md`, or harness configuration (`settings.json`, hooks) |
 
 **Re-invoke the skill every turn it is required. Instructions fade as context grows.**
@@ -106,17 +105,6 @@ Take conventional defaults.
 **A trivial change goes straight to `/tdd` only when the user explicitly confirms it.**
 
 **The chain covers Python, because that is what the test framework covers. Shell and other scripts are written directly and verified by running them — no `/tdd`, no chain.**
-
-
-### Investigation and reporting workflow
-
-**A domain skill runs the investigation. `/report` writes it up.**
-
-| Skill | Runs |
-|---|---|
-| `/research` | investigation of a topic |
-
-The domain skill owns the investigation and hands over raw findings — question, evidence, paths — without pre-formatting. `/report` then formats and verifies.
 
 
 ## Writing style rules

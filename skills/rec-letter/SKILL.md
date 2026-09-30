@@ -10,7 +10,7 @@ Steps:
 2. Identify the committee's real question about this candidate.
 3. Interview the author for what the documents cannot supply.
 4. Draft as topic sentences and bullets; get the author's approval on the skeleton.
-5. Write the prose with `/sci-write`, editing one change at a time.
+5. Write the prose, editing one change at a time.
 
 **Gather the source documents before drafting.** Read these first; do not write from the CV alone.
 - The candidate's CV.
@@ -51,8 +51,11 @@ Steps:
 - Map the skeleton to the template extracted from the model letter: opening (relationship and direct knowledge) → scope of what the candidate manages → the differentiating anecdote(s) → broader contribution → close (readiness, program fit, ranking).
 - Keep the letter to one page, one and a half at most.
 
-**Write the prose with `/sci-write`, and suppress letter-specific tells.** Delegate sentence mechanics to `/sci-write` (stress position, the narrative arc, strong verbs, one term per concept); this skill owns sourcing, structure, and content.
-- End each sentence on the point that matters.
+**Write the prose, and suppress letter-specific tells.**
+- Put familiar information first and end each sentence on the point that matters.
+- Give the letter a narrative arc: relationship, evidence, readiness.
+- Prefer strong verbs over a weak verb plus a nominalization ("he analyzed", not "he performed an analysis").
+- Use one term per concept; do not vary wording for style.
 - Avoid the balanced-antithesis reflex ("not X but Y", "X rather than Y"), especially repeated across paragraphs.
 - Avoid enumerated scaffolding ("Three examples. The first... The second...") when the examples show the same quality; connect them with plain transitions.
 - Never reorient with a short stub clause ("The first is surgical.", "The result is concrete."); fold the signpost into a sentence that carries content.

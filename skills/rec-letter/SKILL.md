@@ -53,8 +53,8 @@ Steps:
 
 **Write the prose, and suppress letter-specific tells.**
 - Put familiar information first and end each sentence on the point that matters.
-- Give the letter a narrative arc: relationship, evidence, readiness.
-- Prefer strong verbs over a weak verb plus a nominalization ("he analyzed", not "he performed an analysis").
+- Carry the narrative arc of the approved skeleton through the prose.
+- Prefer strong verbs over a weak verb plus a nominalization ("analyzed the data", not "performed an analysis of the data").
 - Use one term per concept; do not vary wording for style.
 - Avoid the balanced-antithesis reflex ("not X but Y", "X rather than Y"), especially repeated across paragraphs.
 - Avoid enumerated scaffolding ("Three examples. The first... The second...") when the examples show the same quality; connect them with plain transitions.

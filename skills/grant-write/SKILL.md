@@ -10,6 +10,8 @@ Ask upfront if not already known:
 
 Write for a skeptical reviewer with limited time. Active voice. Specific over vague. Cut hedging that weakens the case without adding scientific precision. Avoid "we hope to", "we aim to explore" — use "we will determine / measure / test".
 
+Describe preliminary work by what it shows. Do not tack on a clause that undoes a sentence's claim (e.g. "…; X is not yet demonstrated") — what is missing is already obvious from what is not shown. Weaknesses with scientific relevance go in the risk management / contingency section, stated directly with a mitigation plan; done well, this reads as a strength. Weaknesses without scientific relevance are left unsaid.
+
 ---
 
 **Opening section** (Specific Aims, Project Summary, Synopsis, etc.)

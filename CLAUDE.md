@@ -125,6 +125,8 @@ Do not add filler or hedge language. Vary sentence length. Commit to claims. Lea
 
 - Leave the codebase no larger or more tangled than it needs to be: extend an existing function to cover a new case rather than adding a parallel one, and delete the code your change supersedes. No duplicated or dead code.
 - After the work, check whether the project `CLAUDE.md` or `README` needs updating.
+- Edit files only with the built-in file tools (Edit, Write), one change per call, including multi-file changes. Never edit through a shell or Python script (`sed -i`, redirection, `open(path, 'w')`, heredocs): it can empty a file, replace more than intended, overwrite another agent's changes unchecked, hide the change from review, and escape the harness's undo.
+- Before editing a file, check `git status`. If it has uncommitted changes you did not make, stop and ask: another agent may be working in it.
 - Write all scratch work — intermediates, logs, monitoring output, one-off scripts — to the session scratchpad directory named in your system prompt. Never `/tmp`, never `$HOME`, never the repo. A scratch file that must run from inside the repo is prefixed `tmp_`, kept gitignored, and deleted before the task ends. Delete every temp file once it has served its purpose.
 
 ### Environment management

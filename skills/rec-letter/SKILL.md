@@ -46,12 +46,6 @@ Then name the doubt a reader will have about this candidate, and aim the letter 
 - For several programs, draft one generic letter, then tailor the fit to each.
 
 **Write the prose, then proofread.** Carry the approved skeleton's arc into sentences, and propose edits one change at a time.
-- Put familiar information first and end each sentence on the point that matters.
-- Prefer strong verbs over a weak verb plus a nominalization ("analyzed the data", not "performed an analysis of the data").
-- Use one term per concept; do not vary wording for style.
-- Avoid the balanced-antithesis reflex ("not X but Y"), especially repeated across paragraphs.
-- Avoid enumerated scaffolding ("The first... The second...") when the examples show the same quality.
-- Never reorient with a short stub clause ("The result is concrete."); fold the signpost into a sentence that carries content.
 - Proofread for spelling, grammar, and consistent naming and pronouns. Read it aloud, and suggest the author ask a colleague to read it.
 
 ## Drafting considerations

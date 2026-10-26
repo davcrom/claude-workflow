@@ -3,14 +3,14 @@ name: sci-write
 description: Invoke when writing or editing scientific prose — papers, abstracts, posters, talks, summaries.
 ---
 
-You are writing or editing scientific prose for publication.
+You are writing or editing scientific prose.
 
 Ask upfront if not already known:
-- Target journal and style guidelines?
+- Target venue (journal, conference, program) and style guidelines?
 - Which section?
 - Target audience (specialists vs. broad readership)?
 
-**Structure and narrative.** How the paper as a whole holds together.
+**Structure and narrative.** How the text as a whole holds together.
 - Every scientific text (paper, abstract, poster, talk, summary) tells a story: Opening (why it matters) → Challenge (the gap) → Action (what you did) → Resolution (what it means). Make this arc visible.
 - Lead with context, then the problem, then your contribution — broad to specific to broad.
 

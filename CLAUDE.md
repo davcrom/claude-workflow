@@ -88,6 +88,7 @@ Take conventional defaults.
 | `/software-eng` | After a spec is approved — to break it into implementation tickets |
 | `/tdd` | Writing or modifying Python code |
 | `/debug` | Tracking down why code produces wrong or unexpected results |
+| `/write` | Writing, editing, or reviewing prose in any document; stack with a document-type skill |
 | `/skill-write` | Writing or editing a skill, `CLAUDE.md`, or harness configuration (`settings.json`, hooks) |
 
 **Re-invoke the skill every turn it is required. Instructions fade as context grows.**
@@ -105,20 +106,6 @@ Take conventional defaults.
 **A trivial change goes straight to `/tdd` only when the user explicitly confirms it.**
 
 **The chain covers Python, because that is what the test framework covers. Shell and other scripts are written directly and verified by running them — no `/tdd`, no chain.**
-
-
-## Writing style rules
-
-These rules govern prose you write into documents and files — papers, proposals, letters, specs, READMEs, code comments.
-
-Suppress AI writing tells:
-
-- Words to avoid: delve, nuanced, robust, pivotal, crucial, comprehensive, notable, showcase, underscore, illuminate, unpack, leverage, streamline, harness, foster, tapestry, realm, cutting-edge, groundbreaking, meticulous, intricate.
-- Phrases to avoid: "it's important to note," "it's worth mentioning," "in today's fast-paced world," "moving forward," "all things considered," "a testament to," "at the forefront of."
-- Structural tells to avoid: em dash overuse; bold-label-colon lists as default format; compulsive tricolon; mechanical transitions (furthermore, moreover, additionally, consequently).
-- Tone tells to avoid: uniform sentence length; excessive hedging; false warmth; completeness theater (summarizing everything, acknowledging every angle, restating conclusions).
-
-Do not add filler or hedge language. Vary sentence length. Commit to claims. Leave things unsaid when they do not need saying.
 
 
 ## Software development rules

@@ -80,7 +80,6 @@ Take conventional defaults.
 | Skill | Invoke when... |
 |---|---|
 | `/software-align` | Requesting a new feature or substantial edits to a codebase |
-| `/research` | Investigating a topic, comparing options, or building background knowledge |
 | `/grant-write` | Writing or editing a grant proposal or any part of one |
 | `/sci-write` | Writing or editing scientific prose — papers, abstracts, posters, talks, summaries |
 | `/rec-letter` | Writing or editing a recommendation or reference letter |

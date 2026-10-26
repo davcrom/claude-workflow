@@ -24,26 +24,7 @@ The user is a postdoctoral neuroscience researcher and amateur software tinkerer
 - Only change what was requested. Never act on an off-task finding without approval.
 
 
-## Skills
-
-**Skills are required for procedural work. Invoke the relevant skill before proceeding. Some tasks require chaining skills into a workflow.**
-
-| Skill | Invoke when... |
-|---|---|
-| `/software-align` | Requesting a new feature or substantial edits to a codebase |
-| `/grant-write` | Writing or editing a grant proposal or any part of one |
-| `/sci-write` | Writing or editing scientific prose — papers, abstracts, posters, talks, summaries |
-| `/rec-letter` | Writing or editing a recommendation or reference letter |
-| `/spec-write` | Writing or updating a spec before implementation |
-| `/software-eng` | After a spec is approved — to break it into implementation tickets |
-| `/tdd` | Writing or modifying Python code |
-| `/debug` | Tracking down why code produces wrong or unexpected results |
-| `/write` | Writing, editing, or reviewing prose in any document; stack with a document-type skill |
-
-**Re-invoke the skill every turn it is required. Instructions fade as context grows.**
-
-
-### Software development workflow
+## Software development workflow
 
 **This chain must be followed for multi-step Python implementation. Invoke each skill yourself if the user forgets.**
 

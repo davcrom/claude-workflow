@@ -3,25 +3,43 @@ set -euo pipefail
 
 SETTINGS="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/ralph-loop-settings.json"
 
-LOOP_PROMPT='Read every specs/*.md whose Status is Approved. Find every ticket file under tickets/ whose Spec: field matches an approved spec slug, whose Status is Todo, and whose every Blocked by entry refers to a ticket with Status: Done. Same-spec entries take the form <NN>; cross-spec entries take the form <spec-slug>/<NN>. From the eligible set, pick the alphabetically-first spec slug; within that spec, pick the ticket with the lowest <NN>. Invoke /tdd on that ticket. This is a single non-interactive run: you will NOT be re-invoked to continue, and background processes die when your turn ends. Run any checks in the foreground and commit the code before you stop — a ticket is not resolved until it is committed. Exit only after committing, when the tickets Status is Done or Blocked.'
+LOOP_PROMPT='Do one ticket, then stop.
 
-DRY_RUN_PROMPT='Read every specs/*.md whose Status is Approved. Find every ticket file under tickets/ whose Spec: field matches an approved spec slug, whose Status is Todo, and whose every Blocked by entry refers to a ticket with Status: Done. From the eligible set, pick the alphabetically-first spec slug; within that spec, pick the ticket with the lowest <NN>. Print the picked ticket as <spec-slug>/<NN> on stdout and exit without modifying any file.'
+Find the ticket:
+1. Find the approved specs. An approved spec is a file specs/<slug>.md with the line "## Status" followed by the line "Approved".
+2. Find the tickets of each approved spec. These are the files in tickets/<slug>/ with the line "Spec: <slug>".
+3. Keep only the tickets with the line "Status: Todo".
+4. Read the "Blocked by:" line of each ticket. Keep the ticket only if each blocker has "Status: Done".
+   - "none" means no blockers.
+   - "NN" is ticket NN of the same spec.
+   - "<slug>/NN" is ticket NN of spec <slug>.
+5. If no ticket is left, stop. Do not change files.
+6. Select the spec slug that is first in alphabetical order. In that spec, select the ticket with the lowest number.
+
+Do the ticket:
+7. Invoke /tdd on the ticket.
+8. Run all tests and checks in the foreground. Wait for them to finish.
+9. Commit the changes. The ticket is not complete until you commit.
+10. Stop only after the commit, when the ticket has "Status: Done" or "Status: Blocked".
+
+Rules for this run:
+- Do not write for or while loops in Bash. Bash refuses every command that contains a loop. Pipes, ;, && and $(...) are permitted.
+- To read a line from many files, run one grep over all of them. Example: grep -H "^Status:" tickets/*/*.md
+- If Bash refuses a command, write it again without the refused part, or split it into separate commands. A refusal blocks only that command. Do not stop the run because of a refusal.
+- Nobody can answer questions during this run. The loop does not start you again. Background processes stop when you stop.'
 
 usage() {
     cat >&2 <<'EOF'
-usage: ralph-loop [--branch <name>] [--dry-run]
+usage: ralph-loop [--branch <name>]
   --branch <name>  create <name> off HEAD, switch to it, then run
-  --dry-run        print the next ticket that would be picked, exit
 EOF
     exit 2
 }
 
 # Argument parsing
-DRY_RUN=0
 BRANCH=""
 while [ $# -gt 0 ]; do
     case "$1" in
-        --dry-run) DRY_RUN=1; shift ;;
         --branch)
             [ $# -ge 2 ] || usage
             BRANCH="$2"
@@ -58,11 +76,6 @@ invoke_claude() {
 }
 
 preflight
-
-if [ "$DRY_RUN" -eq 1 ]; then
-    invoke_claude "$DRY_RUN_PROMPT"
-    exit $?
-fi
 
 LOG_DIR=".claude"
 LOG_FILE="$LOG_DIR/ralph-loop.log"

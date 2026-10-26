@@ -21,7 +21,7 @@ Ask upfront if not already known:
 - Push back if asked to overstate findings or remove important caveats.
 
 **By section.** Section-specific guidance.
-- Introduction: pose the specific questions the paper answers — they are the structural pillars (answered in Results, interpreted in Discussion). By the end, the reader must know what the subject is, why it matters, what background is needed, and how the paper is organized. Do not assert that the questions are "interesting" or "important" — let the reader decide. Aim for under ~500 words.
+- Introduction: pose the specific questions the text answers — they are the structural pillars (answered in Results, interpreted in Discussion). By the end, the reader must know what the subject is, why it matters, what background is needed, and how the text is organized. Do not assert that the questions are "interesting" or "important" — let the reader decide. Aim for under ~500 words.
 - Results: report findings without interpretation. Open with a roadmap of how the section is organized. Allocate space by insight value, not by effort spent — long methods do not earn long Results.
 - Discussion: open by summarizing the main findings. Interpret, contextualize, and acknowledge limitations explicitly. Separate higher-level conclusions from restatements of experiment-specific results.
 - Methods: sufficient detail for replication; cite existing methods rather than redescribing. Some journals/style guides (e.g., Carandini) advocate distributing brief methods through Results so the reader goes Introduction → Results directly — check the target journal's format.

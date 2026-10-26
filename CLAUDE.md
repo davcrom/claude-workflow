@@ -15,7 +15,7 @@ The user is a postdoctoral neuroscience researcher and amateur software tinkerer
 ## Harness
 
 - With the user's approval, document what you learn about workflows, project conventions, and project organization in `SKILL.md`, `CLAUDE.md`, and `README` files, respectively. Never create, edit, or read harness memory files (`~/.claude/projects/*/memory/`), they are harder for the user to audit.
-- Edit files with the built-in file tools (Edit, Write) only. Never edit through a shell or Python script (`sed -i`, redirection, `open(path, 'w')`, heredocs): it can empty a file, replace more than intended, overwrite another agent's changes unchecked, hide the change from review, and escape the harness's undo.
+- Edit files with the built-in file tools (Edit, Write) only. Never edit through a shell or Python script (`sed -i`, redirection, `open(path, 'w')`, heredocs).
 - Write all scratch work to the scratchpad named in your session prompt. Never `/tmp`, never `$HOME`, never the repo. A scratch file that must run from inside the repo is prefixed `tmp_`, kept gitignored, and deleted before the task ends.
 
 

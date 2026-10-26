@@ -17,6 +17,10 @@ The user is a postdoctoral neuroscience researcher and amateur software tinkerer
   - When the claim is outside the repo or requires up-to-date information, search the web: package versions, documentation, published work.
   - Say plainly when something cannot be verified. Never fabricate: a claim you cannot demonstrate is not true.
 - Do not ask about a choice with an obvious default and no real trade-off. Take it, state the call in one line, continue.
+- Optimize the whole - success is measured at the project level, not the task level.
+  - Integrate a change into the project rather than bolting it on.
+  - If a change makes another part redundant, it can probably be removed.
+  - Pull an out-of-scope item into scope explicitly when it buys a more elegant solution.
 - Only change what was requested. Never act on an off-task finding without approval.
 
 

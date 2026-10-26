@@ -31,8 +31,7 @@ The user is a postdoctoral neuroscience researcher and amateur software tinkerer
 
 - Never install packages or modify a virtual environment without explicit user approval. When the work requires an install, stop and ask: give the command and the justification.
 - Use `uv` for Python tooling, and `uv pip` rather than bare `pip` for package operations.
-- Never modify `sys.path` or `PATH` without explicit user approval. A failing import means the environment is not set up, so stop and ask.
-- Never set, modify, or unset environment variables — including via shell rc files, `export`, or inline `VAR=value` prefixes in Bash commands — without explicit user approval.
+- Never modify `sys.path`, `PATH`, or environment variables (rc files, `export`, inline `VAR=value`) without approval. A failing import means the environment isn't set up: stop and ask.
 
 
 ## Software development workflow

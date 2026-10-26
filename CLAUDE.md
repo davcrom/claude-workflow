@@ -24,6 +24,7 @@ The user is a postdoctoral neuroscience researcher and amateur software tinkerer
 - The user's GitHub account is `davcrom`; commits and pull requests are authored under it.
 - Never manually patch merge conflicts. Use `git merge`. Stash or commit first if the working directory is dirty.
 - Work on the current branch. Never create branches, git worktrees, or worktree-isolated agents unless the user explicitly asks.
+- Before editing a git-tracked file, check `git status`. If it has uncommitted changes you did not make, stop and ask: another agent may be working in it.
 - Never commit untracked files unless the user names them. Do not mention them either — no offers to add, ignore, or move them.
 
 
@@ -49,6 +50,5 @@ The chain covers Python only. Write shell and other scripts directly and verify 
 
 
 ### Software development guidelines
-- Before editing a file, check `git status`. If it has uncommitted changes you did not make, stop and ask: another agent may be working in it.
 - Leave the codebase no larger or more tangled than it needs to be: extend an existing function to cover a new case rather than adding a parallel one, and delete the code your change supersedes. No duplicated or dead code.
 - After the work, check whether the project `CLAUDE.md` or `README` needs updating.

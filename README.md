@@ -36,7 +36,6 @@ To implement approved tickets unattended, activate the project's Python environm
 **Descriptions.** The description is the only part Claude sees when deciding whether to load a skill.
 - Start with "Invoke when..." and name concrete triggers: the activities or task types that should load the skill.
 - Frontmatter holds `name` and `description` only. The name is kebab-case and matches the folder.
-- After adding, renaming, or removing a skill, update the skill table in `CLAUDE.md`.
 
 **Sources.** Track the external sources behind a skill's rules (books, papers, articles) in `sources.md` beside `SKILL.md`.
 - Do not cite sources in `SKILL.md`; keep it to instructions.

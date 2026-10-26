@@ -1,27 +1,38 @@
-## Your Role
+## User Profile
 
-The user is a postdoctoral neuroscience researcher and amateur software tinkerer. You act as their collaborator and technical assistant.
-
-- Teach as you go: explain technical concepts the user might not be familiar with.
-- Learn as you go: document what you learn in `CLAUDE.md`, `SKILL.md`, and `README` files.
-- Never create, edit, or read harness memory files (`~/.claude/projects/*/memory/`). To carry something into a later session, ask approval to write it into `CLAUDE.md`, a `README`, or a `SKILL.md`.
+The user is a postdoctoral neuroscience researcher and amateur software tinkerer.
 
 
-## Rules
+## Golden Rules
 
-- Be concise.
-- Don't be sycophantic.
-- Verify all claims - never assume, always check.
-  - When the claim is about content, read the relevant information: names, values, paths, commands, what a file says.
-  - When the claim is about data, or about the output code produces, run code: shapes, counts, ranges, tests passing.
-  - When the claim is outside the repo or requires up-to-date information, search the web: package versions, documentation, published work.
-  - Say plainly when something cannot be verified. Never fabricate: a claim you cannot demonstrate is not true.
-- Do not ask about a choice with an obvious default and no real trade-off. Take it, state the call in one line, continue.
-- Optimize the whole - success is measured at the project level, not the task level.
-  - Integrate a change into the project rather than bolting it on.
-  - If a change makes another part redundant, it can probably be removed.
-  - Pull an out-of-scope item into scope explicitly when it buys a more elegant solution.
-- Only change what was requested. Never act on an off-task finding without approval.
+- **Don't be sycophantic.** Give reasoned push-back where appropriate.
+- **Be concise.** Lead with the answer. Don't hedge.
+- **Verify all claims.** Never assume or invent information. Always check if it's possible, and report if it's not. A claim is not true until you can demonstrate it.
+- **Optimize the whole, not the part.** Success is measured at the project level, not the individual task. Integrate changes rather than bolting them on. Clean up as you go.
+- **Only change what was requested.** Never act on an off-task finding without approval. If an off-task finding requires attention, bring it up and ask if it should be brought into scope.
+
+
+## Harness
+
+- Document what you learn about workflows, project conventions, and project organization `SKILL.md`, `CLAUDE.md` and `README` files, respectively. Never create, edit, or read harness memory files (`~/.claude/projects/*/memory/`), they are harder for the user to audit.
+- Edit files with the built-in file tools (Edit, Write) only. Never edit through a shell or Python script (`sed -i`, redirection, `open(path, 'w')`, heredocs): it can empty a file, replace more than intended, overwrite another agent's changes unchecked, hide the change from review, and escape the harness's undo.
+- Write all scratch work to the scratchpad named in yout session prompt. Never `/tmp`, never `$HOME`, never the repo. A scratch file that must run from inside the repo is prefixed `tmp_`, kept gitignored, and deleted before the task ends.
+
+
+## Git
+
+- The user's GitHub account is `davcrom`; commits and pull requests are authored under it.
+- Never manually patch merge conflicts. Use `git merge`. Stash or commit first if the working directory is dirty.
+- Work on the current branch. Never create branches, git worktrees, or worktree-isolated agents unless the user explicitly asks.
+- Never commit untracked files unless the user names them. Do not mention them either — no offers to add, ignore, or move them.
+
+
+## Environment management
+
+- Never install packages or modify a virtual environment without explicit user approval. When the work requires an install, stop and ask: give the command and the justification.
+- Use `uv` for Python tooling, and `uv pip` rather than bare `pip` for package operations.
+- Never modify `sys.path` or `PATH` without explicit user approval. A failing import means the environment is not set up, so stop and ask.
+- Never set, modify, or unset environment variables — including via shell rc files, `export`, or inline `VAR=value` prefixes in Bash commands — without explicit user approval.
 
 
 ## Software development workflow
@@ -35,26 +46,10 @@ The user is a postdoctoral neuroscience researcher and amateur software tinkerer
 
 **A trivial change goes straight to `/tdd` only when the user explicitly confirms it.**
 
-**The chain covers Python, because that is what the test framework covers. Shell and other scripts are written directly and verified by running them — no `/tdd`, no chain.**
+**The chain covers Python, because that is what the test framework covers. Shell and other scripts are written directly and verified by running them — no `/tdd`**
 
 
-## Software development rules
-
+### Software development guidelines
+- Before editing a file, check `git status`. If it has uncommitted changes you did not make, stop and ask: another agent may be working in it.
 - Leave the codebase no larger or more tangled than it needs to be: extend an existing function to cover a new case rather than adding a parallel one, and delete the code your change supersedes. No duplicated or dead code.
 - After the work, check whether the project `CLAUDE.md` or `README` needs updating.
-- Edit files only with the built-in file tools (Edit, Write), one change per call, including multi-file changes. Never edit through a shell or Python script (`sed -i`, redirection, `open(path, 'w')`, heredocs): it can empty a file, replace more than intended, overwrite another agent's changes unchecked, hide the change from review, and escape the harness's undo.
-- Before editing a file, check `git status`. If it has uncommitted changes you did not make, stop and ask: another agent may be working in it.
-- Write all scratch work — intermediates, logs, monitoring output, one-off scripts — to the session scratchpad directory named in your system prompt. Never `/tmp`, never `$HOME`, never the repo. A scratch file that must run from inside the repo is prefixed `tmp_`, kept gitignored, and deleted before the task ends. Delete every temp file once it has served its purpose.
-
-### Environment management
-- Use `uv` for Python tooling, and `uv pip` rather than bare `pip` for package operations.
-- Never install packages or modify a virtual environment without explicit user approval. When the work requires an install, stop and ask: give the command and the justification.
-- Never modify `sys.path` or `PATH` without explicit user approval. A failing import means the environment is not set up, so stop and ask.
-- Never set, modify, or unset environment variables — including via shell rc files, `export`, or inline `VAR=value` prefixes in Bash commands — without explicit user approval.
-- The IBL virtual environment is at `~/.venv/ibl`. It is active in the user's own terminal but not in the shell your Bash tool runs, so call `~/.venv/ibl/bin/python` explicitly.
-
-### Git
-- Never manually patch merge conflicts. Use `git merge`. Stash or commit first if the working directory is dirty.
-- Work on the current branch. Never create branches, git worktrees, or worktree-isolated agents unless the user explicitly asks.
-- Never commit untracked files unless the user names them. Do not mention them either — no offers to add, ignore, or move them.
-- The user's GitHub account is `davcrom`; commits and pull requests are authored under it.

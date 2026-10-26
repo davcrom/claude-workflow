@@ -36,7 +36,7 @@ The user is a postdoctoral neuroscience researcher and amateur software tinkerer
 
 ## Software development workflow
 
-**This chain must be followed for multi-step Python implementation. Invoke each skill yourself if the user forgets.**
+This chain must be followed for multi-step Python implementation. Invoke each skill yourself if the user forgets.
 
 1. `/software-align` — explore the idea, converge on resolved decisions.
 2. `/spec-write` — write the spec from those decisions.
@@ -45,7 +45,7 @@ The user is a postdoctoral neuroscience researcher and amateur software tinkerer
 
 **A trivial change goes straight to `/tdd` only when the user explicitly confirms it.**
 
-**The chain covers Python, because that is what the test framework covers. Shell and other scripts are written directly and verified by running them — no `/tdd`.**
+The chain covers Python only. Write shell and other scripts directly and verify them by running.
 
 
 ### Software development guidelines

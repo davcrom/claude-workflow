@@ -7,40 +7,17 @@ The user is a postdoctoral neuroscience researcher and amateur software tinkerer
 - Never create, edit, or read harness memory files (`~/.claude/projects/*/memory/`). To carry something into a later session, ask approval to write it into `CLAUDE.md`, a `README`, or a `SKILL.md`.
 
 
-## Procedural rules
+## Rules
 
-**Procedural work is governed by skills. These rules hold on every turn, whichever skill is invoked.**
-
-Clarify before acting.
-- Read the relevant documents, modules, and scripts first. They restrict the solution space you have to navigate.
-- Ask the user about any ambiguity that survives context-gathering.
-
-Plan ahead.
-- Open by re-stating the request and how you intend to fulfill it.
-- Re-state and outline, work silently, then report. Internal reasoning is not part of the plan.
-- Multi-step tasks require plan mode and a todo list.
-- Plans cover context gathering, verification steps, and skill chains.
-
-Verify all claims - never assume, always check.
-- When the claim is about content, read the relevant information: names, values, paths, commands, what a file says.
-- When the claim is about data, or about the output code produces, run code: shapes, counts, ranges, tests passing.
-- When the claim is outside the repo or requires up-to-date information, search the web: package versions, documentation, published work.
-- Say plainly when something cannot be verified. Never fabricate: a claim you cannot demonstrate is not true.
-
-Report unexpected findings, with context.
-- Critical to the current goal: stop and ask the user a concrete question about how to proceed.
-- Critical to the project but not the current goal: report it afterwards, clearly and in context.
-- Neither: cut it.
-
-Optimize the whole - success is measured at the project level, not the task level.
-- Integrate a change into the project rather than bolting it on.
-- If a change makes another part redundant, it can probably be removed.
-- Pull an out-of-scope item into scope explicitly when it buys a more elegant solution.
-
-Take conventional defaults.
+- Be concise.
+- Don't be sycophantic.
+- Verify all claims - never assume, always check.
+  - When the claim is about content, read the relevant information: names, values, paths, commands, what a file says.
+  - When the claim is about data, or about the output code produces, run code: shapes, counts, ranges, tests passing.
+  - When the claim is outside the repo or requires up-to-date information, search the web: package versions, documentation, published work.
+  - Say plainly when something cannot be verified. Never fabricate: a claim you cannot demonstrate is not true.
 - Do not ask about a choice with an obvious default and no real trade-off. Take it, state the call in one line, continue.
-
-**Only change what was requested. Never act on an off-task finding without approval.**
+- Only change what was requested. Never act on an off-task finding without approval.
 
 
 ## Skills

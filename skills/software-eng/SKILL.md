@@ -4,7 +4,7 @@ description: Invoke after a spec is approved, to review it and break it into imp
 ---
 
 Review an approved spec, survey the codebase, and slice the spec into tickets
-an implementer builds one at a time. Do not write code — that is `/tdd`.
+an implementer builds one at a time. Do not write or change any code.
 
 **Review the spec first.**
 The spec must exist, be Approved, and survive your review (see `/spec-write`).
@@ -51,7 +51,7 @@ available. If you cannot, ask the user.
   types, one example value, and any gotcha (a number served as a string, an
   unexpected page size).
 - Do not write mock data or fixtures into test modules. The implementer builds
-  them from the ticket under `/tdd`.
+  them from the ticket.
 
 **Slice the spec into tickets.**
 Every behavior in the spec maps to a ticket. Nothing in a ticket goes beyond
@@ -107,5 +107,4 @@ The concrete check that proves it works — inputs and expected outputs.
 - Populate the spec's `## Implementation plan` once, with one bullet per ticket
   in dependency order (`tickets/<spec-slug>/<NN>-<slug>.md`). Do not update it
   as tickets change state — status lives in the ticket files.
-- Report the ticket list and dependency order to the user.
-- Implementation happens under `/tdd`, one ticket at a time.
+- Report the ticket list and dependency order to the user, then stop.

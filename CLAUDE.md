@@ -88,7 +88,6 @@ Take conventional defaults.
 | `/tdd` | Writing or modifying Python code |
 | `/debug` | Tracking down why code produces wrong or unexpected results |
 | `/write` | Writing, editing, or reviewing prose in any document; stack with a document-type skill |
-| `/skill-write` | Writing or editing a skill, `CLAUDE.md`, or harness configuration (`settings.json`, hooks) |
 
 **Re-invoke the skill every turn it is required. Instructions fade as context grows.**
 

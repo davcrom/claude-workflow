@@ -1,15 +1,15 @@
 # claude-workflow
 
-My Claude Code configuration: global instructions, skills, hooks, and settings.
+My Claude Code configuration: global instructions, skills, output styles, and settings.
 
 ## Contents
 
 | Path | What it holds |
 |---|---|
 | `CLAUDE.md` | Global instructions loaded into every session |
-| `settings.json` | Harness settings: model, permissions, hooks |
+| `settings.json` | Harness settings: model, permissions, output style |
 | `skills/<name>/SKILL.md` | One skill per folder, loaded when its description matches the task |
-| `hooks/chat-terse.md` | Terseness rules injected on every prompt by a `UserPromptSubmit` hook in `settings.json` |
+| `output-styles/direct.md` | Reply rules for every turn, selected by `outputStyle` in `settings.json` |
 | `bin/ralph-loop.sh` | Runs headless Claude sessions that implement approved spec tickets one at a time |
 
 ## Setup
@@ -20,10 +20,10 @@ Link the repo into `~/.claude`:
 ln -s ~/code/claude-workflow/CLAUDE.md ~/.claude/CLAUDE.md
 ln -s ~/code/claude-workflow/settings.json ~/.claude/settings.json
 ln -s ~/code/claude-workflow/skills ~/.claude/skills
-ln -s ~/code/claude-workflow/hooks ~/.claude/hooks
+ln -s ~/code/claude-workflow/output-styles ~/.claude/output-styles
 ```
 
-Edits are live in every session as soon as they are saved, and so is whichever branch is checked out. Commit or stash before switching branches.
+Edits are live in every session as soon as they are saved, and so is whichever branch is checked out. Commit or stash before switching branches. Output styles are the exception: Claude Code reads them at startup, so restart it after editing one.
 
 ## Usage
 
@@ -40,4 +40,4 @@ To implement approved tickets unattended, activate the project's Python environm
 **Sources.** Track the external sources behind a skill's rules (books, papers, articles) in `sources.md` beside `SKILL.md`.
 - Do not cite sources in `SKILL.md`; keep it to instructions.
 - Add an entry whenever a new source informs the skill.
-- The same applies to hooks: `hooks/sources.md` covers `chat-terse.md`.
+- Output styles are the exception: Claude Code loads every file in `output-styles/` as a style, so their sources go in `docs/output-styles-sources.md`.

@@ -7,19 +7,7 @@
     "defaultMode": "default"
   },
   "model": "opus",
-  "hooks": {
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "jq -Rs '{hookSpecificOutput:{hookEventName:\"UserPromptSubmit\",additionalContext:.}}' \"$HOME/.claude/hooks/chat-terse.md\"",
-            "timeout": 5
-          }
-        ]
-      }
-    ]
-  },
+  "outputStyle": "direct",
   "effortLevel": "high",
   "agentPushNotifEnabled": true
 }

@@ -17,7 +17,7 @@ Throughout, apply the drafting considerations that follow the steps.
 
 **Gather the sources and identify the committee's real question.** Read everything available before drafting; do not write from the CV alone.
 - The candidate's CV.
-- The candidate's personal statement for this exact application. Align the letter to it: same intended project, supervisor, and framing. A mismatch reads as a red flag. If it does not exist yet, ask for it before finalizing.
+- The candidate's personal statement for this exact application. Align the letter to it: same intended project, supervisor, and framing. A mismatch reads as a red flag. Never copy its wording. If it does not exist yet, ask for it before finalizing.
 - Any earlier letter the author wrote for this candidate, for the relationship and anecdotes.
 - A strong letter the author wrote for someone else, for a reusable paragraph skeleton and the author's voice.
 - The program or position page: what the committee evaluates, plus deadline, format, and length limits.
@@ -25,7 +25,6 @@ Throughout, apply the drafting considerations that follow the steps.
 
 Then name the doubt a reader will have about this candidate, and aim the letter at it.
 - For a technician or non-traditional candidate applying to a research degree, the question is "can they lead independent research?", not "are they technically skilled?". Marshal evidence of independence: questions they framed, data they interpreted, directions they drove.
-- Do not omit the strongest independence credential because it predates the author's involvement; a prior independent thesis project is direct evidence.
 - Calibrate candor to the committee's region. North American committees read listed flaws and hedged claims negatively; British committees expect a more balanced account.
 - Pitch claims to the candidate's career stage; overreaching claims cost credibility.
 
@@ -46,11 +45,13 @@ Then name the doubt a reader will have about this candidate, and aim the letter 
 - For several programs, draft one generic letter, then tailor the fit to each.
 
 **Write the prose, then proofread.** Carry the approved skeleton's arc into sentences, and propose edits one change at a time.
+- For the cold review in `/write`, the audience is a skeptical committee member reading many letters.
 - Proofread for spelling, grammar, and consistent naming and pronouns. Read it aloud, and suggest the author ask a colleague to read it.
 
 ## Drafting considerations
 
 **Build the case on evidence.** Every claim the letter makes should rest on something the candidate did.
+- Elaborate only on what the author saw firsthand. Do not list facts from the CV or statement, and do not attribute goals or wants nobody stated. If something is unclear, ask the author.
 - Make a few main points, each tied to a quality the program seeks.
 - One vivid anecdote of independent reasoning beats a list of initiatives. State the strength it shows; do not just narrate.
 - If no strong anecdote exists, tell the author and build the best available. Do not inflate.

@@ -3,45 +3,45 @@ name: software-eng
 description: Invoke after a spec is approved, to review it and break it into implementation tickets.
 ---
 
-Review an approved spec and divide it into tickets. An implementer builds and commits one ticket at a time. Do not write or change code. Do not commit the spec or the tickets.
+Review an approved spec and break it into tickets that an implementer builds and commits one at a time. Do not write or change code. Do not commit the spec or the tickets.
 
 **1. Review the spec.**
-- The spec must exist and have Status Approved. If it does not, stop and tell the user.
-- Compare the spec with the code. Make sure that each name, path, signature, and type in the spec is correct.
+- The spec must exist with Status Approved. If not, stop and tell the user.
+- Check each name, path, signature, and type in the spec against the code.
 - If a fact in the spec is wrong or missing, stop. Correct it with `/spec-write`, and get the user's approval again.
-- If a design decision is missing or ambiguous, stop. Invoke `/software-align`.
+- If a design decision is missing or ambiguous, stop and invoke `/software-align`.
 
 **2. Read the code.**
-- Read the code that the spec touches. Find where the new code goes.
-- If the spec puts new code where it does not fit the existing structure, stop. Invoke `/software-align`.
-- Work only on the code that the spec touches, repeats, or replaces.
+- Read the code the spec touches. Find where the new code goes.
+- If the spec puts new code where it does not fit the existing structure, stop and invoke `/software-align`.
+- Work only on code the spec touches, duplicates, or replaces.
 
 **3. Plan the change.**
 Reuse existing functions:
-- Before you plan a new function, compare it with the existing functions. Remove the parts that are specific to the caller: literal values, hard-coded names, and data labels. Compare what remains: the algorithm and the shape of its data.
-- If an existing function does the same thing when these parts become parameters (a value, a name, or a function), plan to generalize it. Send both callers through it, and give the specific parts as arguments. Do not plan a parallel function.
-- If the two functions can share code only with a branch on a mode or a type (`if analysis == "x"`), they do different things. Keep them separate. Never write a mode branch.
+- Before planning a new function, compare it with the existing ones. Strip the caller-specific parts (literal values, hard-coded names, data labels) and compare what remains: the algorithm and the shape of its data.
+- If an existing function does the same thing once those parts become parameters (a value, a name, or a function), plan to generalize it: route both callers through it, passing the specific parts as arguments. Never plan a parallel function.
+- If the two can share code only through a branch on a mode or type (`if analysis == "x"`), they do different things. Keep them separate. Never write a mode branch.
 
 Remove dead code:
-- In the code that the spec touches, find the code that the change makes dead: functions that a generalized function replaces, parameters and branches that the new design does not use, and modules that the spec replaces.
-- Search for the callers of each item, to make sure that nothing else uses it.
-- Put each dead item in the Removes section of the ticket that adds its replacement. Do not make a separate ticket for it.
+- In the code the spec touches, find what the change makes dead: functions a generalized function replaces, parameters and branches the new design does not use, and modules the spec replaces.
+- Search for each item's callers to confirm nothing else uses it.
+- List each dead item under Removes in the ticket that adds its replacement. No separate deletion tickets.
 
 Verify external data:
-- If a ticket depends on the format of external data (an API response, a file format, or the return value of a library), get a real sample. If you cannot get one, ask the user.
-- Write the verified facts in the ticket, with the date: the exact field names, the types, one example value, and each surprise (for example, a number sent as a string).
-- Do not write mock data or fixtures in test modules. The implementer makes them from the ticket.
+- If a ticket depends on an external data format (an API response, a file format, a library's return value), get a real sample. If you cannot, ask the user.
+- Record the verified facts in the ticket, with the date: exact field names, types, one example value, and each surprise (e.g. a number sent as a string).
+- Do not write mock data or fixtures in test modules. The implementer builds them from the ticket.
 
 **4. Write the tickets.**
-Put each behavior of the spec in a ticket. Do not put anything in a ticket that is not in the spec. Each ticket must:
-- Deliver one behavior that a test can check, through each layer that the behavior needs. Do not make a ticket for one layer (for example, all of the I/O) or for a full subsystem.
-- Contain all the context that the implementer needs: the inputs, the outputs, and the files, functions, and existing patterns to use.
-- Be one commit, with one logical change.
-- List the tickets that must be done before it.
-- Have at least one automated acceptance check that runs in the implementer's environment, without a display and without a network. A manual check (GUI, browser, or live network) is never the only check. Label each manual check "not a gate".
-- Keep the logic separate from the UI and the I/O. Put the logic in a function without dependencies, which the test calls directly. Leave the UI or network part to the manual check. Do not write integration tests or GUI tests.
+Put each behavior of the spec in a ticket, and nothing that is not in the spec. Each ticket must:
+- Deliver one testable behavior through every layer it needs. No ticket for a single layer (e.g. all the I/O) or for a whole subsystem.
+- Hold all the context the implementer needs: inputs, outputs, and the files, functions, and existing patterns to use.
+- Be one commit with one logical change.
+- List the tickets that must be done first.
+- Have at least one automated acceptance check that runs in the implementer's environment, with no display and no network. A manual check (GUI, browser, live network) is never the only check; label each one "not a gate".
+- Keep logic separate from UI and I/O: put the logic in a dependency-free function that the test calls directly, and leave the UI or network part to the manual check. No integration or GUI tests.
 
-Write each ticket in `tickets/<spec-slug>/<NN>-<short-slug>.md`. Number the tickets in dependency order, from `01` for each spec. Use this structure exactly:
+Write each ticket to `tickets/<spec-slug>/<NN>-<short-slug>.md`, numbered from `01` per spec in dependency order. Use this structure exactly:
 
 # Ticket: <title>
 
@@ -50,20 +50,20 @@ Status: Todo | In progress | Blocked | Done
 Blocked by: <ticket numbers, or "none">  (same spec: `<NN>`; other spec: `<spec-slug>/<NN>`)
 
 ## Goal
-The one behavior that this ticket delivers, which a test can check.
+The one testable behavior this ticket delivers.
 
 ## Touches
-The files, functions, and modules that this ticket creates or changes.
+The files, functions, and modules this ticket creates or changes.
 
 ## Removes
-The code that this ticket deletes because the change replaces it, and the confirmation that no caller remains. "None" if the ticket deletes nothing.
+The code this ticket deletes because the change replaces it, and confirmation that no caller remains. "None" if nothing.
 
 ## Approach
 The existing patterns, utilities, and conventions to use, and how the change fits the code.
 
 ## Acceptance
-The check that proves that the ticket works, with inputs and expected outputs.
+The check that proves the ticket works, with inputs and expected outputs.
 
 **5. Finish.**
-- Write the `## Implementation plan` section of the spec one time: one line for each ticket, in dependency order, as `tickets/<spec-slug>/<NN>-<slug>.md`. Do not update it when the status of a ticket changes. The ticket files hold the status.
-- Tell the user the list of tickets and their order. Then stop.
+- Write the spec's `## Implementation plan` once: one line per ticket, in dependency order, as `tickets/<spec-slug>/<NN>-<slug>.md`. Never update it when a ticket's status changes; the ticket files hold the status.
+- Tell the user the tickets and their order, then stop.

@@ -3,16 +3,16 @@ name: software-align
 description: Invoke when the user requests a new feature or substantial edits to a codebase or file, to align the change with the existing architecture before it is specified.
 ---
 
-The user asked for a feature. Interview the user until the feature is fully specified, with no ambiguity. Create a draft spec, and record each decision in it when the user approves the decision. When no decision is open, invoke `/spec-write` with the draft spec. Do not write code. Do not write the final spec.
+Interview the user until the requested feature is fully specified, with no ambiguity. Record each decision in a draft spec as the user approves it. When no decision is open, invoke `/spec-write` with the draft. Do not write code or the final spec.
 
-**Before you ask.**
-- Read the existing code to learn its architecture. Divide the request into separate decisions.
-- If the code or the data can answer a question, answer it yourself. Do not ask the user.
-- Ask only about decisions that change the design and depend on the user's intent or priorities. Leave the other decisions to the implementation.
+**Before asking.**
+- Read the existing code to learn its architecture. Break the request into separate decisions.
+- If the code or data can answer a question, answer it yourself. Do not ask.
+- Ask only about decisions that change the design and turn on the user's intent or priorities. Leave the rest to implementation.
 
 **Asking.**
-- Find each aspect of the request that needs more detail. In each aspect, ask from the widest question to the narrowest: the problem and its limits, the place in the architecture, the interfaces, the behavior, the edge cases, the formats, and the names. Continue until you know each input, output, and behavior of that aspect.
-- Ask one question in each turn, and write nothing else. Write the question in one line. Write each option in one numbered line, as `option (cost: consequence)`. Write the recommendation in one line that names one option.
+- For each aspect that needs detail, ask from widest to narrowest: problem and boundaries, place in the architecture, interfaces, behavior, edge cases, formats, names. Continue until every input, output, and behavior of that aspect is known.
+- Ask one question per turn and write nothing else: the question on one line, each option on one numbered line as `option (cost: consequence)`, and one line recommending one option.
 
 ```
 Where does the new filter run?
@@ -21,22 +21,22 @@ Where does the new filter run?
 Recommended: 2.
 ```
 
-- For each decision, propose one or more concrete options. The cost of each option is its effect on the rest of the design. Do not add an option that you would reject.
-- If a decision has a consequence or an implication that you must raise, ask it as a separate question.
-- Do not make a decision yourself and then tell the user about it. If the user must know about it, ask a question.
+- Propose one or more concrete options per decision. An option's cost is its effect on the rest of the design. Do not add an option you would reject.
+- Raise a consequence or implication as its own question.
+- Never make a decision yourself and announce it. If the user must know about it, ask.
 
 **Approval.**
-- Approval is an explicit choice of an option. Any other reply is not approval, for example a comment, a question, a change of subject, or "next question".
-- Do not record a decision or ask the next question until the user chooses an option for the current question.
-- If the user does not answer a question, the question was not clear. Ask it again in the next turn, with clearer words or better options.
-- If an answer contradicts an approved decision, open that decision again.
+- Approval is an explicit choice of an option. Anything else is not approval: a comment, a question, a change of subject, "next question".
+- Do not record a decision or ask the next question until the user chooses an option for the current one.
+- If the user does not answer, the question was unclear. Ask it again next turn, with clearer wording or better options.
+- If an answer contradicts an approved decision, reopen that decision.
 
 **Draft spec.**
-Create the draft spec at `specs/<short-task-slug>.md` when the user approves the first decision.
-- For each decision, write the decision, the files that it changes (with paths), and each constraint that the implementer could otherwise miss.
-- Record the outcome only. Do not record user quotes, rejected options, motivation, or reasoning that does not constrain the implementation.
-- Keep the decisions in the order that the user approved them. Do not use the spec template format.
+Create `specs/<short-task-slug>.md` when the user approves the first decision.
+- For each decision, record the decision, the files it changes (with paths), and each constraint the implementer could otherwise miss.
+- Record outcomes only: no user quotes, rejected options, motivation, or reasoning that does not constrain the implementation.
+- Keep decisions in approval order. Do not use the spec template.
 
 **Handoff.**
-- List the change surface: each file that the change creates, changes, reads, or tests. Each uncertain file is an open question.
-- When no decision is open, make sure that the draft spec contains each approved decision. Then invoke `/spec-write`.
+- List the change surface: each file the change creates, changes, reads, or tests. Each uncertain file is an open question.
+- When no decision is open, confirm the draft holds every approved decision, then invoke `/spec-write`.

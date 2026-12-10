@@ -6,8 +6,7 @@
     "deny": [],
     "defaultMode": "default"
   },
-  "model": "opus",
-  "outputStyle": "direct",
+  "outputStyle": "Concise",
   "effortLevel": "high",
   "agentPushNotifEnabled": true
 }

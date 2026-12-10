@@ -19,9 +19,10 @@ or both.
   is missing, scope is unclear — stop. Do not improvise a fix in code, and do
   not install packages or change the environment. With a ticket, mark it
   Blocked (see Status); without one, tell the user what is wrong.
-- Stay within scope. Report an out-of-scope finding in your final message only
-  if it is critical: it breaks something in use, or makes the requested work
-  wrong. Drop everything else. Never act on one without approval.
+- Stay within scope. Report an out-of-scope finding only if it is critical: it
+  breaks something in use, or makes the requested work wrong. With a ticket,
+  write it under `## Findings` in the ticket file; otherwise, put it in your
+  final message. Drop everything else. Never act on one without approval.
 
 **2. Red-green-refactor-commit.**
 Every change, no exceptions. One behavior at a time: one test, the code to

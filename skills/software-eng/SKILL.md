@@ -32,7 +32,10 @@ Verify external data:
 - Record the verified facts in the ticket, with the date: exact field names, types, one example value, and each surprise (e.g. a number sent as a string).
 - Do not write mock data or fixtures in test modules. The implementer builds them from the ticket.
 
-**4. Write the tickets.**
+**4. Prepare the repository.**
+Make each structural change the tickets need that is not a code edit: create, move, rename, or delete folders and files. Do not write or change code.
+
+**5. Write the tickets.**
 Put each behavior of the spec in a ticket, and nothing that is not in the spec. Each ticket must:
 - Deliver one testable behavior through every layer it needs. No ticket for a single layer (e.g. all the I/O) or for a whole subsystem.
 - Hold all the context the implementer needs: inputs, outputs, and the files, functions, and existing patterns to use.
@@ -64,6 +67,6 @@ The existing patterns, utilities, and conventions to use, and how the change fit
 ## Acceptance
 The check that proves the ticket works, with inputs and expected outputs.
 
-**5. Finish.**
+**6. Finish.**
 - Write the spec's `## Implementation plan` once: one line per ticket, in dependency order, as `tickets/<spec-slug>/<NN>-<slug>.md`. Never update it when a ticket's status changes; the ticket files hold the status.
-- Tell the user the tickets and their order, then stop.
+- Tell the user the structural changes you made, and the tickets and their order. Then stop.

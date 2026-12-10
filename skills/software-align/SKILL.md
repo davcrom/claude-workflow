@@ -39,4 +39,5 @@ Create `specs/<short-task-slug>.md` when the user approves the first decision.
 
 **Handoff.**
 - List the change surface: each file the change creates, changes, reads, or tests. Each uncertain file is an open question.
+- Name each new dependency the design needs. The user installs it or approves the install before `/spec-write`.
 - When no decision is open, confirm the draft holds every approved decision, then invoke `/spec-write`.

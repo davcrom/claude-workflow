@@ -13,7 +13,7 @@ A task can be a feature, an analysis plan, an experiment design, or a data pipel
 - Change the order of the content so that the spec reads from top to bottom.
 
 **2. Verify.**
-- Verify each input, output, type, signature, schema, path, name, and dependency. A fact is verified only if you read it in a file, the code, or an API, saw it in real data, or the user stated it.
+- Verify each input, output, type, signature, schema, path, name, and dependency now. Do not leave a check to the implementation.
 - If you cannot verify a fact, write it in Open questions. Do not write it in the body.
 - If a design decision is missing or ambiguous, stop. Invoke `/software-align` to get the decision from the user. Do not make the decision yourself.
 

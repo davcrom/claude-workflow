@@ -4,8 +4,7 @@ description: Invoke when writing or modifying Python code — no exceptions. She
 ---
 
 Implement one change at a time, test-first, and commit it. The scope is what
-the caller names: a ticket file from `/software-eng`, a free-text description,
-or both.
+the caller names: a ticket file, a free-text description, or both.
 
 **1. Before writing code.**
 - Read what the caller named. For a ticket: the ticket file, the code under
